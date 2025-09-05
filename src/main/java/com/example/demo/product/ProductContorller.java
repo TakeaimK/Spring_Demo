@@ -1,5 +1,6 @@
 package com.example.demo.product;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -13,12 +14,17 @@ public class ProductContorller {
     //요청에 맞는 메소드를 실행시킵니다.
     //그에 맞는 로직을 수행할 수 있도록 서비스에게 시킬거에요.
 
+    @Autowired
+    private ProductService productService;
+
     //상품 조회
     @RequestMapping(value = "", method = RequestMethod.GET)
     public String findProduct(){
-        ProductService productService = new ProductService();
+        // ProductService productService = new ProductService();
 
         return productService.findProduct();
     }
+
+    //상품등록
 
 }
