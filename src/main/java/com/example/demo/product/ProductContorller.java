@@ -18,13 +18,20 @@ public class ProductContorller {
     private ProductService productService;
 
     //상품 조회
-    @RequestMapping(value = "", method = RequestMethod.GET)
+    @RequestMapping(value = "products", method = RequestMethod.GET)
     public String findProduct(){
         // ProductService productService = new ProductService();
-
+        System.out.println("GET");
         return productService.findProduct();
     }
 
     //상품등록
+    @RequestMapping(value = "products", method = RequestMethod.POST)
+    public void saveProduct(){
+        productService.saveProduct();
+        System.out.println("POST");
+    }
+
+
 
 }

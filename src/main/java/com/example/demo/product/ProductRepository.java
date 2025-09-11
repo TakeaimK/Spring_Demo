@@ -12,6 +12,10 @@ public class ProductRepository {
     private int id=1;
 
     public String findProduct(){
-        return "NoteBook";
+        return db.get(1);
+    }
+
+    public void save(){
+        db.put(id++, "Laptop");
     }
 }

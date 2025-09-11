@@ -19,4 +19,8 @@ public class ProductService {
         return productRepository.findProduct();
     }
 
+    public void saveProduct(){
+        productRepository.save();
+    }
+
 }
